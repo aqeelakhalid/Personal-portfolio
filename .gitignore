@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets (passwords, keys)
+.env
+
+# Database
+db.sqlite3
+
+# Uploaded files
+media/
+
+# Generated static files (production)
+staticfiles/
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db

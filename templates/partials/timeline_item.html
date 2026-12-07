@@ -1,0 +1,28 @@
+<article class="timeline__item" data-reveal data-delay="{{ delay }}">
+    {% if item.period_display %}<span class="timeline__date">{{ item.period_display }}</span>{% endif %}
+    {% if item.kind != 'work' and item.kind != 'education' %}<span class="timeline__kind">{{ item.get_kind_display }}</span>{% endif %}
+
+    <h3 class="timeline__title">{{ item.title }}</h3>
+    <p class="timeline__place">{{ item.organization }}{% if item.location %} &middot; {{ item.location }}{% endif %}</p>
+    {% if item.grade %}<p class="timeline__grade">Grade: {{ item.grade }}</p>{% endif %}
+
+    {% if item.points %}
+    <ul class="timeline__list">
+        {% for point in item.points|slice:":3" %}<li>{{ point }}</li>{% endfor %}
+    </ul>
+    {% if item.points|length > 3 %}
+    <details class="timeline__more">
+        <summary><span class="when-closed">Show more</span><span class="when-open">Show less</span></summary>
+        <ul class="timeline__list">
+            {% for point in item.points|slice:"3:" %}<li>{{ point }}</li>{% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+    {% endif %}
+
+    {% if item.tech_list %}
+    <div class="project-card__tags">
+        {% for tech in item.tech_list %}<span class="tag">{{ tech }}</span>{% endfor %}
+    </div>
+    {% endif %}
+</article>

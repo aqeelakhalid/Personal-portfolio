@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About | {{ profile.full_name }}{% endblock %}
+{% block meta_description %}Learn about {{ profile.full_name }}, {{ profile.role }}. {{ profile.short_intro|truncatechars:110 }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}"><link rel="stylesheet" href="{% static 'css/halo.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-header">
+    <div class="container">
+        <h1>About Me</h1>
+        <p>Who I am, what I care about, and where I am heading as a web developer.</p>
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li aria-current="page">About</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ============ MY STORY ============ -->
+<section class="section" aria-labelledby="story-title">
+    <div class="container story__inner">
+
+        <div data-reveal>{% with chips=tech_names|slice:":6" %}<div class="halo"><span class="halo__ring halo__ring--soft" aria-hidden="true"></span><span class="halo__ring halo__ring--spin" aria-hidden="true"></span><div class="halo__photo">{% if profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}">{% else %}<span aria-hidden="true">AK</span>{% endif %}</div><div class="halo__track" style="--n: {{ chips|length }}" aria-hidden="true">{% for name in chips %}<span class="halo__chip" style="--i: {{ forloop.counter0 }}"><span class="halo__label">{{ name }}</span></span>{% endfor %}</div></div>{% endwith %}</div>
+
+        <div class="story__content" data-reveal data-delay="150">
+            <span class="section-heading__eyebrow">My Story</span>
+            <h2 id="story-title">Hi, I'm {{ profile.full_name }}</h2>
+
+            {% if profile.about_text %}{{ profile.about_text|linebreaks }}{% else %}<p>{{ profile.short_intro }}</p>{% endif %}
+
+            <dl class="detail-list">
+                <div>
+                    <dt>Name</dt>
+                    <dd>{{ profile.full_name }}</dd>
+                </div>
+                <div>
+                    <dt>Degree</dt>
+                    <dd>{{ profile.degree }}</dd>
+                </div>
+                <div>
+                    <dt>Location</dt>
+                    <dd>{{ profile.location }}</dd>
+                </div>
+                {% if profile.languages %}
+                <div>
+                    <dt>Languages</dt>
+                    <dd>{{ profile.languages }}</dd>
+                </div>
+                {% endif %}
+                <div>
+                    <dt>Availability</dt>
+                    <dd>{{ profile.availability }}</dd>
+                </div>
+            </dl>
+
+            {% if profile.interest_list %}
+            <div class="story__interests">
+                <p class="story__interests-label">Interests</p>
+                <div class="project-card__tags">
+                    {% for interest in profile.interest_list %}<span class="tag">{{ interest }}</span>{% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="story__actions">
+                {% if has_cv %}<a href="{% url 'resume:download' %}?from=about" class="btn btn--primary">Download CV</a>{% endif %}
+                <a href="{% url 'contact:contact' %}" class="btn btn--outline">Contact Me</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ============ MISSION AND VISION ============ -->
+{% if profile.mission or profile.vision %}
+<section class="section section--alt" aria-labelledby="mission-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Purpose</span>
+            <h2 id="mission-title">Mission and vision</h2>
+            <p>What I work towards.</p>
+        </div>
+
+        <div class="card-grid">
+            {% if profile.mission %}
+            <article class="card" data-reveal>
+                <div class="card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                </div>
+                <h3>My mission</h3>
+                <p>{{ profile.mission|linebreaksbr }}</p>
+            </article>
+            {% endif %}
+            {% if profile.vision %}
+            <article class="card" data-reveal data-delay="150">
+                <div class="card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </div>
+                <h3>My vision</h3>
+                <p>{{ profile.vision|linebreaksbr }}</p>
+            </article>
+            {% endif %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ VALUES ============ -->
+{% if values %}
+<section class="section" aria-labelledby="values-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">How I Work</span>
+            <h2 id="values-title">What I value as a developer</h2>
+            <p>The habits that guide every project I build.</p>
+        </div>
+
+        <div class="card-grid">
+            {% for value in values %}
+            {% cycle '0' '150' '300' as delay silent %}
+            <article class="card" data-reveal data-delay="{{ delay }}">
+                <div class="card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        {% include 'partials/value_icon.html' with icon=value.icon %}
+                    </svg>
+                </div>
+                <h3>{{ value.title }}</h3>
+                <p>{{ value.description }}</p>
+            </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section class="section section--alt" aria-labelledby="certs-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Certifications</span>
+            <h2 id="certs-title">Courses and certificates</h2>
+            <p>Courses and certificates that support my skills.</p>
+        </div>
+
+        <div class="cert-list">
+
+            {% for cert in certifications %}
+            <div class="cert" data-reveal>
+                <span class="cert__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="6"></circle>
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                    </svg>
+                </span>
+                <div class="cert__body">
+                    <p class="cert__title">{{ cert.title }}</p>
+                    <p class="cert__meta">{{ cert.issuer }}{% if cert.year %} &middot; {{ cert.year }}{% endif %}</p>
+                    {% if cert.credential_url or cert.image %}
+                    <p class="cert__links">
+                        {% if cert.credential_url %}<a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer">View credential</a>{% endif %}
+                        {% if cert.image %}<a href="{{ cert.image.url }}" target="_blank" rel="noopener noreferrer">View certificate</a>{% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p>No certificates added yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

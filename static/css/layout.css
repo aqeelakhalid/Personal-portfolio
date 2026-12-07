@@ -1,0 +1,332 @@
+/* ==========================================================
+   layout.css — Header, navigation, footer
+   ========================================================== */
+
+/* ---------- Header ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-height);
+    background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+}
+
+/* ---------- Logo ---------- */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-lg);
+    color: var(--text);
+}
+
+.logo:hover {
+    color: var(--text);
+}
+
+.logo__mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #ffffff;
+    font-size: var(--fs-sm);
+}
+
+/* ---------- Navigation links ---------- */
+.nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.nav__link {
+    display: block;
+    padding: var(--space-2) var(--space-4);
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+    color: var(--primary-text);
+    background-color: var(--surface-alt);
+}
+
+/* ---------- Right-side buttons ---------- */
+.site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    transition: border-color var(--transition), color var(--transition);
+}
+
+.icon-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+.icon-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Show the moon in light theme, the sun in dark theme */
+.icon-sun {
+    display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+    display: block;
+}
+
+[data-theme="dark"] .icon-moon {
+    display: none;
+}
+
+/* Hamburger button is hidden on desktop */
+.nav-toggle {
+    display: none;
+}
+
+/* ---------- Mobile and tablet (900px and below) ---------- */
+@media (max-width: 900px) {
+    .nav-toggle {
+        display: grid;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        padding: var(--space-4) var(--space-6);
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .nav.is-open {
+        display: block;
+    }
+
+    .nav__list {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav__link {
+        padding: var(--space-3) var(--space-4);
+    }
+}
+
+/* Header gets a soft shadow after the page is scrolled */
+.site-header.is-scrolled {
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Sticky footer: footer stays at the bottom on short pages ---------- */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background-color: var(--surface);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-16);
+}
+
+.site-footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: var(--space-12);
+}
+
+.site-footer__brand p {
+    margin-top: var(--space-4);
+    max-width: 380px;
+}
+
+.site-footer__title {
+    margin-bottom: var(--space-4);
+}
+
+.site-footer__links {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.site-footer__links a {
+    color: var(--text-muted);
+}
+
+.site-footer__links a:hover {
+    color: var(--primary-text);
+}
+
+.social {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.social__link {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: transform var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.social__link:hover {
+    transform: translateY(-3px);
+    color: var(--accent-dark);
+    border-color: var(--accent);
+}
+
+.social__link svg {
+    width: 20px;
+    height: 20px;
+}
+
+.site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-12);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-sm);
+}
+
+@media (max-width: 800px) {
+    .site-footer__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+}
+
+/* ---------- Back-to-top button ---------- */
+.back-to-top {
+    position: fixed;
+    right: var(--space-6);
+    bottom: var(--space-6);
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #ffffff;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* ---------- Download CV in the header ---------- */
+.header-cv {
+    padding: 0.55rem 1.2rem;
+    font-size: var(--fs-sm);
+}
+
+.nav__cv {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .header-cv {
+        padding: 0.45rem 0.9rem;
+    }
+
+    .nav__link {
+        padding-inline: var(--space-3);
+    }
+}
+
+@media (max-width: 900px) {
+    .header-cv {
+        display: none;
+    }
+
+    .nav__cv {
+        display: block;
+    }
+}
+
+/* Custom logo image */
+.logo__mark {
+    overflow: hidden;
+}
+
+.logo__mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================================
+   Footer "Connect" column: email address and CV buttons
+   ========================================================== */
+.site-footer__email {
+    margin-top: var(--space-4);
+    overflow-wrap: anywhere;
+}
+
+.site-footer__cv {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}

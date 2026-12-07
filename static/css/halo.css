@@ -1,0 +1,226 @@
+/* ==========================================================
+   halo.css — Round photo with a turning ring and orbiting skill tags
+   Used on the Home page (hero and About section) and the About page
+   ========================================================== */
+.halo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(92%, 440px);
+    aspect-ratio: 1 / 1;
+    margin-inline: auto;
+    container-type: inline-size;
+}
+
+.halo__photo {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 58%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 6px solid var(--surface);
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    box-shadow: var(--shadow-lg);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.halo__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+}
+
+.halo__ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Thin fixed circle */
+.halo__ring--soft {
+    inset: 4%;
+    border: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+/* Colored ring that keeps turning around the photo */
+.halo__ring--spin {
+    inset: 16%;
+    background: conic-gradient(from 0deg, var(--primary), var(--accent), #a855f7, var(--primary));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+    animation: halo-turn 9s linear infinite;
+}
+
+/* The skill tags travel around the circle */
+.halo__track {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    animation: halo-turn 28s linear infinite;
+}
+
+.halo__chip {
+    --angle: calc(var(--i) * 360deg / var(--n));
+    --radius: 45cqw;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: rotate(var(--angle)) translateX(var(--radius));
+}
+
+/* Each tag turns the opposite way, so its text stays upright */
+.halo__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    translate: -50% -50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    animation: halo-keep-upright 28s linear infinite;
+}
+
+.halo__label::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.halo:hover .halo__track,
+.halo:hover .halo__label {
+    animation-play-state: paused;
+}
+
+@keyframes halo-turn {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes halo-keep-upright {
+    from {
+        transform: rotate(calc(-1 * var(--angle)));
+    }
+    to {
+        transform: rotate(calc(-1 * var(--angle) - 360deg));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .halo__ring--spin,
+    .halo__track,
+    .halo__label {
+        animation: none;
+    }
+
+    .halo__label {
+        transform: rotate(calc(-1 * var(--angle)));
+    }
+}
+
+@media (max-width: 900px) {
+    .halo {
+        width: min(74%, 300px);
+    }
+
+    .halo__chip {
+        --radius: 43cqw;
+    }
+
+    .halo__photo {
+        font-size: 2.25rem;
+    }
+
+    .halo__label {
+        padding: 0.3rem 0.7rem;
+        font-size: 0.75rem;
+    }
+}
+
+
+/* ---------- Skills strip between the hero and the statistics ---------- */
+.marquee {
+    border-block: 1px solid var(--border);
+    background-color: var(--surface-alt);
+    padding-block: var(--space-6);
+}
+
+.marquee__viewport {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 45s linear infinite;
+}
+
+.marquee__group {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--space-4);
+    padding-right: var(--space-4);
+}
+
+.marquee__chip {
+    padding: 0.55rem 1.3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.marquee:hover .marquee__track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        animation: none;
+    }
+
+    .marquee__group {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    .marquee__group + .marquee__group {
+        display: none;
+    }
+}

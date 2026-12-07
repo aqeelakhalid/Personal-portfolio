@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ profile.full_name }} | {{ profile.role }}{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{{ person_jsonld|safe }}</script>{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/halo.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero page-anchor" id="home" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+
+        <div class="hero__content">
+            <span class="badge">
+                <span class="badge__dot"></span>
+                {{ profile.availability }}
+            </span>
+
+            <p class="hero__greeting">Hello, I'm</p>
+            <h1 class="hero__name" id="hero-title"><span>{{ profile.full_name }}</span></h1>
+
+            <p class="hero__role">
+                <span class="typing" id="typing-text" data-words="{{ profile.role }}|Django Developer|BSCS Student|Problem Solver">{{ profile.role }}</span><span class="typing__cursor" aria-hidden="true"></span>
+            </p>
+
+            <p class="hero__text">
+                {{ profile.short_intro }}
+            </p>
+
+            <div class="hero__actions">
+                <a href="#projects" class="btn btn--primary">
+                    View My Projects
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14M12 5l7 7-7 7"></path>
+                    </svg>
+                </a>
+                {% if has_cv %}<a href="{% url 'resume:download' %}?from=home" class="btn btn--outline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+                    </svg>
+                    Download CV
+                </a>{% endif %}
+                <a href="#contact" class="btn btn--ghost">Contact Me</a>
+            </div>
+
+            {% if hero_social %}
+            <div class="hero__social social">
+                {% for link in hero_social %}
+                <a href="{{ link.url }}" class="social__link" aria-label="{{ link.name }}"{% if link.url|slice:":4" == "http" %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        {% include 'partials/social_icon.html' with icon=link.icon %}
+                    </svg>
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="hero__visual">
+            {% with chips=tech_names|slice:":6" %}
+            <div class="halo">
+                <span class="halo__ring halo__ring--soft" aria-hidden="true"></span>
+                <span class="halo__ring halo__ring--spin" aria-hidden="true"></span>
+                <div class="halo__photo">{% if profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ profile.full_name }}">{% else %}<span aria-hidden="true">&lt;/&gt;</span>{% endif %}</div>
+                <div class="halo__track" style="--n: {{ chips|length }}" aria-hidden="true">
+                    {% for name in chips %}
+                    <span class="halo__chip" style="--i: {{ forloop.counter0 }}"><span class="halo__label">{{ name }}</span></span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endwith %}
+        </div>
+
+    </div>
+</section>
+
+<!-- ============ SKILLS STRIP ============ -->
+{% if tech_names %}
+<section class="marquee" aria-label="Technologies I work with">
+    <div class="marquee__viewport">
+        <div class="marquee__track">
+            <div class="marquee__group">{% for dup in "xxxx" %}{% for name in tech_names %}<span class="marquee__chip">{{ name }}</span>{% endfor %}{% endfor %}</div>
+            <div class="marquee__group" aria-hidden="true">{% for dup in "xxxx" %}{% for name in tech_names %}<span class="marquee__chip">{{ name }}</span>{% endfor %}{% endfor %}</div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ STATS ============ -->
+<section class="stats" aria-label="Quick facts">
+    <div class="container stats__grid">
+
+        <div class="stat" data-reveal>
+            <span class="stat__number"><span data-count="{{ stats.projects }}">{{ stats.projects }}</span>+</span>
+            <span class="stat__label">Projects Built</span>
+        </div>
+
+        <div class="stat" data-reveal data-delay="100">
+            <span class="stat__number"><span data-count="{{ stats.technologies }}">{{ stats.technologies }}</span>+</span>
+            <span class="stat__label">Technologies</span>
+        </div>
+
+        <div class="stat" data-reveal data-delay="200">
+            <span class="stat__number"><span data-count="{{ stats.certifications }}">{{ stats.certifications }}</span></span>
+            <span class="stat__label">Certifications</span>
+        </div>
+
+        <div class="stat" data-reveal data-delay="300">
+            <span class="stat__number"><span data-count="2">2</span>+</span>
+            <span class="stat__label">Years Learning</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- ============ ABOUT, SKILLS, SERVICES, PROJECTS, EXPERIENCE ============ -->
+{% include 'sections/about.html' %}
+{% include 'sections/skills.html' %}
+{% include 'sections/services.html' %}
+{% include 'sections/projects.html' %}
+{% include 'sections/experience.html' %}
+
+<!-- ============ TESTIMONIALS ============ -->
+{% if testimonials %}
+<section class="section section--alt" aria-labelledby="testimonials-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Testimonials</span>
+            <h2 id="testimonials-title">What people say</h2>
+            <p>Kind words from teachers, classmates and clients I have worked with.</p>
+        </div>
+
+        <div class="slider" id="testimonial-slider" data-reveal role="region" aria-roledescription="carousel" aria-label="Testimonials">
+
+            <div class="slider__viewport">
+                <div class="slider__track">
+
+                    {% for t in testimonials %}
+                    <figure class="slider__slide">
+                        <div class="testimonial">
+                            <blockquote class="testimonial__quote">
+                                {{ t.quote }}
+                            </blockquote>
+                            <figcaption class="testimonial__author">
+                                <span class="testimonial__avatar" aria-hidden="true">{{ t.initials }}</span>
+                                <span>
+                                    <span class="testimonial__name">{{ t.name }}</span>
+                                    <span class="testimonial__role">{{ t.role }}</span>
+                                </span>
+                            </figcaption>
+                        </div>
+                    </figure>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <div class="slider__controls">
+                <button type="button" class="icon-btn" data-slider-prev aria-label="Previous testimonial">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6"></path>
+                    </svg>
+                </button>
+
+                <div class="slider__dots"></div>
+
+                <button type="button" class="icon-btn" data-slider-next aria-label="Next testimonial">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6"></path>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ CALL TO ACTION ============ -->
+<section class="cta" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="cta__box" data-reveal>
+            <h2 id="cta-title">Have a project in mind? Let's work together</h2>
+            <p>I am open to internships, freelance work and new ideas. Send me a message and I will reply soon.</p>
+            <a href="#contact" class="btn btn--light">Get In Touch</a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+{% include 'sections/contact.html' %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}"></script>
+<script src="{% static 'js/skills.js' %}"></script>
+<script src="{% static 'js/projects.js' %}"></script>
+<script src="{% static 'js/contact.js' %}"></script>
+<script>
+    // Services FAQ: opening one question closes the others
+    document.querySelectorAll('.faq__item').forEach(function (item) {
+        item.addEventListener('toggle', function () {
+            if (!item.open) return;
+            document.querySelectorAll('.faq__item[open]').forEach(function (other) {
+                if (other !== item) other.removeAttribute('open');
+            });
+        });
+    });
+</script>
+{% endblock %}

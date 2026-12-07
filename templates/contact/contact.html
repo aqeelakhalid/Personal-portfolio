@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact | {{ profile.full_name }}{% endblock %}
+{% block meta_description %}Get in touch with {{ profile.full_name }} for internships, freelance web development work or collaboration.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-header">
+    <div class="container">
+        <h1>Contact Me</h1>
+        <p>Have a project, an internship offer or a question? Send me a message.</p>
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li aria-current="page">Contact</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" aria-labelledby="contact-title">
+    <div class="container contact__inner">
+
+        <div data-reveal>
+            <span class="section-heading__eyebrow">Get In Touch</span>
+            <h2 id="contact-title">Let's work together</h2>
+            <p>
+                I am open to internships and freelance projects. Fill in the form
+                and I will reply as soon as I can.
+            </p>
+
+            <div class="contact-info">
+                <div class="contact-info__item">
+                    <span class="contact-info__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="contact-info__label">Email</p>
+                        <p class="contact-info__value">{{ profile.email }}</p>
+                    </div>
+                </div>
+
+                {% if profile.phone %}
+                <div class="contact-info__item">
+                    <span class="contact-info__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="contact-info__label">Phone</p>
+                        <p class="contact-info__value">{{ profile.phone }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="contact-info__item">
+                    <span class="contact-info__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="contact-info__label">{% if profile.address %}Address{% else %}Location{% endif %}</p>
+                        <p class="contact-info__value">{% if profile.address %}{{ profile.address }}{% else %}{{ profile.location }}{% endif %}</p>
+                    </div>
+                </div>
+
+                {% if profile.working_hours %}
+                <div class="contact-info__item">
+                    <span class="contact-info__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="contact-info__label">Working hours</p>
+                        <p class="contact-info__value">{{ profile.working_hours }}</p>
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="contact-info__item">
+                    <span class="contact-info__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </span>
+                    <div>
+                        <p class="contact-info__label">Availability</p>
+                        <p class="contact-info__value">{{ profile.availability }}</p>
+                    </div>
+                </div>
+            </div>
+
+            {% if social_links %}
+            <div class="contact-social">
+                <p class="contact-info__label">Find me online</p>
+                <div class="social">
+                    {% for link in social_links %}
+                    <a href="{{ link.url }}" class="social__link" aria-label="{{ link.name }}"{% if link.url|slice:":4" == "http" %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            {% include 'partials/social_icon.html' with icon=link.icon %}
+                        </svg>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            {% if has_cv %}<a href="{% url 'resume:download' %}?from=contact" class="btn btn--outline" style="margin-top: var(--space-8);">Download CV</a>{% endif %}
+        </div>
+
+        <div class="contact-form-card" data-reveal data-delay="150">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="alert alert--success" role="status">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.non_field_errors %}
+                <p class="alert alert--error" role="alert">{{ form.non_field_errors.0 }}</p>
+            {% endif %}
+
+            <form method="post" class="form" novalidate>
+                {% csrf_token %}
+
+                <div class="form__row">
+                    <div class="form__group{% if form.name.errors %} form__group--invalid{% endif %}">
+                        <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}<p class="form__error" role="alert">{{ form.name.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <div class="form__group{% if form.email.errors %} form__group--invalid{% endif %}">
+                        <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<p class="form__error" role="alert">{{ form.email.errors.0 }}</p>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form__row">
+                    <div class="form__group{% if form.phone.errors %} form__group--invalid{% endif %}">
+                        <label for="{{ form.phone.id_for_label }}">{{ form.phone.label }}</label>
+                        {{ form.phone }}
+                        {% if form.phone.errors %}<p class="form__error" role="alert">{{ form.phone.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <div class="form__group{% if form.subject.errors %} form__group--invalid{% endif %}">
+                        <label for="{{ form.subject.id_for_label }}">{{ form.subject.label }}</label>
+                        {{ form.subject }}
+                        {% if form.subject.errors %}<p class="form__error" role="alert">{{ form.subject.errors.0 }}</p>{% endif %}
+                    </div>
+                </div>
+
+                <div class="form__group{% if form.message.errors %} form__group--invalid{% endif %}">
+                    <label for="{{ form.message.id_for_label }}">{{ form.message.label }}</label>
+                    {{ form.message }}
+                    <p class="form__hint" id="message-count">0 / 2000</p>
+                    {% if form.message.errors %}<p class="form__error" role="alert">{{ form.message.errors.0 }}</p>{% endif %}
+                </div>
+
+                <div class="form__trap" aria-hidden="true">
+                    <label for="{{ form.website.id_for_label }}">Leave this field empty</label>
+                    {{ form.website }}
+                </div>
+
+                <p class="form__privacy">
+                    Your name, email and message are used only to reply to you. They are not shared with anyone.
+                </p>
+
+                <button type="submit" class="btn btn--primary">Send Message</button>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/contact.js' %}"></script>
+{% endblock %}

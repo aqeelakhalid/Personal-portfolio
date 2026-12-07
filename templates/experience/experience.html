@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Experience | {{ profile.full_name }}{% endblock %}
+{% block meta_description %}Education, training and project experience of {{ profile.full_name }}, {{ profile.role }}.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-header">
+    <div class="container">
+        <h1>Experience</h1>
+        <p>My education, training and the projects that shaped my skills.</p>
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li aria-current="page">Experience</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ============ WORK AND TRAINING ============ -->
+{% if work_entries %}
+<section class="section" aria-labelledby="work-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Experience</span>
+            <h2 id="work-title">Work, internships and training</h2>
+            <p>Where I have worked and learned by doing.</p>
+        </div>
+
+        <div class="timeline">
+            {% for item in work_entries %}
+            {% cycle '0' '150' '300' as delay silent %}
+            {% include 'partials/timeline_item.html' with item=item delay=delay %}
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ EDUCATION ============ -->
+{% if education_entries %}
+<section class="section section--alt" aria-labelledby="education-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Education</span>
+            <h2 id="education-title">Education</h2>
+            <p>My studies so far.</p>
+        </div>
+
+        <div class="timeline">
+            {% for item in education_entries %}
+            {% cycle '0' '150' '300' as edu_delay silent %}
+            {% include 'partials/timeline_item.html' with item=item delay=edu_delay %}
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+{% if not work_entries and not education_entries %}
+<section class="section">
+    <div class="container">
+        <p>No entries added yet.</p>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,44 @@
+<header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+
+        <a href="{% url 'core:home' %}" class="logo" aria-label="Go to home page">
+            <span class="logo__mark">{% if site.logo %}<img src="{{ site.logo.url }}" alt="">{% else %}&lt;/&gt;{% endif %}</span>
+            <span class="logo__text">{{ site.site_name }}</span>
+        </a>
+
+        <nav class="nav" id="primary-nav" aria-label="Main navigation">
+            {% with current=request.resolver_match.app_name %}
+            <ul class="nav__list">
+                <li><a href="{% url 'core:home' %}" class="nav__link{% if current == 'core' %} is-active{% endif %}"{% if current == 'core' %} aria-current="page"{% endif %}>Home</a></li>
+                <li><a href="{% url 'about:about' %}" class="nav__link{% if current == 'about' %} is-active{% endif %}"{% if current == 'about' %} aria-current="page"{% endif %}>About</a></li>
+                <li><a href="{% url 'skills:skills' %}" class="nav__link{% if current == 'skills' %} is-active{% endif %}"{% if current == 'skills' %} aria-current="page"{% endif %}>Skills</a></li>
+                <li><a href="{% url 'experience:experience' %}" class="nav__link{% if current == 'experience' %} is-active{% endif %}"{% if current == 'experience' %} aria-current="page"{% endif %}>Experience</a></li>
+                <li><a href="{% url 'services:services' %}" class="nav__link{% if current == 'services' %} is-active{% endif %}"{% if current == 'services' %} aria-current="page"{% endif %}>Services</a></li>
+                <li><a href="{% url 'projects:projects' %}" class="nav__link{% if current == 'projects' %} is-active{% endif %}"{% if current == 'projects' %} aria-current="page"{% endif %}>Projects</a></li>
+                <li><a href="{% url 'contact:contact' %}" class="nav__link{% if current == 'contact' %} is-active{% endif %}"{% if current == 'contact' %} aria-current="page"{% endif %}>Contact</a></li>
+                {% if has_cv %}<li class="nav__cv"><a href="{% url 'resume:download' %}?from=navbar" class="nav__link">Download CV</a></li>{% endif %}
+            </ul>
+            {% endwith %}
+        </nav>
+
+        <div class="site-header__actions">
+            {% if has_cv %}<a href="{% url 'resume:download' %}?from=navbar" class="btn btn--primary header-cv">Download CV</a>{% endif %}
+            <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark theme">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                </svg>
+            </button>
+
+            <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M3 6h18M3 12h18M3 18h18"></path>
+                </svg>
+            </button>
+        </div>
+
+    </div>
+</header>

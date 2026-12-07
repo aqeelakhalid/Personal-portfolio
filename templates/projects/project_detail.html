@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | {{ profile.full_name }}{% endblock %}
+{% block meta_description %}{{ project.summary|truncatechars:155 }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ project.title }} | {{ profile.full_name }}{% endblock %}
+{% block og_description %}{{ project.summary|truncatechars:155 }}{% endblock %}
+{% block og_image_tag %}{% if project.thumbnail %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ project.thumbnail.url }}">{% endif %}{% endblock %}
+{% block extra_head %}<script type="application/ld+json">{{ project_jsonld|safe }}</script>{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-header">
+    <div class="container">
+        {% if project.display_category %}<span class="section-heading__eyebrow">{{ project.display_category }}</span>{% endif %}
+        <h1>{{ project.title }}</h1>
+        <p>{{ project.summary }}</p>
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li><a href="{% url 'projects:projects' %}">Projects</a></li>
+                <li aria-current="page">{{ project.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ============ PROJECT DETAILS ============ -->
+<section class="section" aria-label="Project details">
+    <div class="container">
+
+        <!-- Cover image -->
+        <div class="pd__cover" data-reveal>
+            <div class="project-card__thumb{% if project.color != 'blue' %} project-card__thumb--{{ project.color }}{% endif %}">
+                {% if project.thumbnail %}<img src="{{ project.thumbnail.url }}" alt="Cover image of {{ project.title }}">{% else %}{{ project.title }}{% endif %}
+            </div>
+        </div>
+
+        <div class="pd__layout">
+
+            <!-- Main column -->
+            <div class="pd__main">
+
+                {% if project.overview %}
+                <section class="pd__block" data-reveal>
+                    <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></span>Project overview</h2>
+                    <p>{{ project.overview|linebreaksbr }}</p>
+                </section>
+                {% endif %}
+
+                {% if project.problem %}
+                <section class="pd__block" data-reveal>
+                    <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>Problem statement</h2>
+                    <p>{{ project.problem|linebreaksbr }}</p>
+                </section>
+                {% endif %}
+
+                {% if project.objective_list %}
+                <section class="pd__block" data-reveal>
+                    <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>Project objectives</h2>
+                    <ul class="pd__list">
+                        {% for item in project.objective_list %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+
+                {% if project.feature_list %}
+                <section class="pd__block" data-reveal>
+                    <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></span>Key features</h2>
+                    <ul class="pd__list">
+                        {% for item in project.feature_list %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+
+                {% if project.role_list %}
+                <section class="pd__block" data-reveal>
+                    <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>My role and contributions</h2>
+                    <ul class="pd__list">
+                        {% for item in project.role_list %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+
+                {% if project.challenge_list or project.solution_list %}
+                <section class="pd__block" data-reveal>
+                    <div class="pd__pair">
+                        {% if project.challenge_list %}
+                        <div class="pd__card">
+                            <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></span>Challenges faced</h2>
+                            <ul class="pd__list pd__list--dot">
+                                {% for item in project.challenge_list %}<li>{{ item }}</li>{% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                        {% if project.solution_list %}
+                        <div class="pd__card">
+                            <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span>Solutions implemented</h2>
+                            <ul class="pd__list pd__list--dot">
+                                {% for item in project.solution_list %}<li>{{ item }}</li>{% endfor %}
+                            </ul>
+                        </div>
+                        {% endif %}
+                    </div>
+                </section>
+                {% endif %}
+
+                {% if project.learned_list %}
+                <section class="pd__block" data-reveal>
+                    <h2 class="pd__heading"><span class="pd__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>What I learned</h2>
+                    <ul class="pd__list">
+                        {% for item in project.learned_list %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                </section>
+                {% endif %}
+
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="pd__aside" data-reveal data-delay="150">
+                <div class="pd__card">
+                    <h2 class="pd__aside-title">Project info</h2>
+                    <dl class="pd__facts">
+                        {% if project.display_category %}<div><dt>Category</dt><dd>{{ project.display_category }}</dd></div>{% endif %}
+                        {% if project.year %}<div><dt>Year</dt><dd>{{ project.year }}</dd></div>{% endif %}
+                        {% if project.duration %}<div><dt>Duration</dt><dd>{{ project.duration }}</dd></div>{% endif %}
+                    </dl>
+
+                    <h3 class="pd__aside-title">Technologies and tools</h3>
+                    <div class="project-card__tags">
+                        {% for tech in project.tech_list %}<span class="tag">{{ tech }}</span>{% endfor %}
+                    </div>
+
+                    <div class="pd__links">
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            View on GitHub
+                        </a>
+                        {% else %}
+                        <p class="pd__note">The source code of this project is private.</p>
+                        {% endif %}
+
+                        {% if project.live_url %}
+                        <a href="{{ project.live_url }}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">
+                            Live Demo
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- Previous / next project -->
+        <nav class="pd__pager" aria-label="More projects">
+            {% if previous_project %}
+            <a href="{{ previous_project.get_absolute_url }}" class="pd__pager-link">
+                <span>&larr; Previous project</span>
+                <strong>{{ previous_project.title }}</strong>
+            </a>
+            {% else %}<span></span>{% endif %}
+
+            {% if next_project %}
+            <a href="{{ next_project.get_absolute_url }}" class="pd__pager-link pd__pager-link--next">
+                <span>Next project &rarr;</span>
+                <strong>{{ next_project.title }}</strong>
+            </a>
+            {% else %}<span></span>{% endif %}
+        </nav>
+
+        <div class="section-action">
+            <a href="{% url 'projects:projects' %}" class="btn btn--outline">Back to all projects</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+<div class="projects-grid">
+    {% for project in page_obj %}
+    {% include 'partials/project_card.html' with project=project %}
+    {% empty %}
+    <p>No projects here yet.</p>
+    {% endfor %}
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination" aria-label="Project pages">
+    {% if page_obj.has_previous %}
+    <a href="{% url 'projects:projects' %}?{% if selected %}category={{ selected|urlencode }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" rel="prev">&larr; Previous</a>
+    {% endif %}
+    <span class="pagination__status">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a href="{% url 'projects:projects' %}?{% if selected %}category={{ selected|urlencode }}&amp;{% endif %}page={{ page_obj.next_page_number }}" rel="next">Next &rarr;</a>
+    {% endif %}
+</nav>
+{% endif %}

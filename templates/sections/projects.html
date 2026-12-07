@@ -1,0 +1,27 @@
+<div class="page-anchor" id="projects">
+<!-- ============ PROJECTS ============ -->
+<section class="section" aria-labelledby="projects-page-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Portfolio</span>
+            <h2 id="projects-page-title">Things I have built</h2>
+            <p>Websites and apps from my learning and practice.</p>
+        </div>
+
+        {% if categories %}
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+            <a href="{% url 'projects:projects' %}" class="filter-btn{% if not selected %} is-active{% endif %}" data-filter="">All</a>
+            {% for category in categories %}
+            <a href="{% url 'projects:projects' %}?category={{ category.slug }}" class="filter-btn{% if selected == category.slug %} is-active{% endif %}" data-filter="{{ category.slug }}">{{ category.name }}</a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div id="projects-results" aria-live="polite">
+            {% include 'projects/_grid.html' %}
+        </div>
+
+    </div>
+</section>
+</div>

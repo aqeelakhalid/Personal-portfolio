@@ -1,0 +1,86 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<div id="portfolio-dashboard">
+    <style>
+        #portfolio-dashboard { margin-bottom: 30px; }
+        #portfolio-dashboard h2 { margin: 24px 0 10px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--body-quiet-color, #666); }
+        .pd-welcome { margin-bottom: 16px; }
+        .pd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+        .pd-card { display: block; padding: 16px 18px; border: 1px solid var(--border-color, #ccc); border-radius: 10px; background: var(--darkened-bg, #f8f8f8); text-decoration: none; }
+        .pd-card:hover { border-color: var(--primary, #417690); }
+        .pd-card--accent { border-color: var(--primary, #417690); }
+        .pd-num { display: block; font-size: 2rem; font-weight: 700; line-height: 1.1; color: var(--primary, #417690); }
+        .pd-label { display: block; margin-top: 4px; color: var(--body-fg, #333); font-size: 0.85rem; }
+        .pd-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .pd-actions a { padding: 8px 14px; border-radius: 6px; background: var(--primary, #417690); color: #fff; text-decoration: none; font-size: 0.85rem; }
+        .pd-actions a:hover { opacity: 0.9; }
+        .pd-table { width: 100%; }
+        .pd-table td, .pd-table th { padding: 8px 10px; }
+    </style>
+
+    <p class="pd-welcome">
+        Welcome back, <strong>{{ user.get_username }}</strong>.
+        {% if user.last_login %}Last login: {{ user.last_login|date:"j M Y, H:i" }}.{% endif %}
+    </p>
+
+    <div class="pd-cards">
+        <a class="pd-card pd-card--accent" href="{% url 'admin:contact_contactmessage_changelist' %}?status__exact=new">
+            <span class="pd-num">{{ dashboard.new_messages }}</span>
+            <span class="pd-label">New messages</span>
+        </a>
+        <a class="pd-card" href="{% url 'admin:contact_contactmessage_changelist' %}">
+            <span class="pd-num">{{ dashboard.total_messages }}</span>
+            <span class="pd-label">All messages</span>
+        </a>
+        <a class="pd-card" href="{% url 'admin:projects_project_changelist' %}">
+            <span class="pd-num">{{ dashboard.projects }}</span>
+            <span class="pd-label">Projects</span>
+        </a>
+        <a class="pd-card" href="{% url 'admin:skills_skillcategory_changelist' %}">
+            <span class="pd-num">{{ dashboard.skills }}</span>
+            <span class="pd-label">Skills</span>
+        </a>
+        <a class="pd-card" href="{% url 'admin:services_service_changelist' %}">
+            <span class="pd-num">{{ dashboard.services }}</span>
+            <span class="pd-label">Services</span>
+        </a>
+        <a class="pd-card" href="{% url 'admin:resume_cvdownloadlog_changelist' %}">
+            <span class="pd-num">{{ dashboard.cv_downloads }}</span>
+            <span class="pd-label">CV downloads</span>
+        </a>
+    </div>
+
+    <h2>Quick actions</h2>
+    <div class="pd-actions">
+        <a href="{% url 'admin:projects_project_add' %}">Add a project</a>
+        <a href="{% url 'admin:skills_skillcategory_changelist' %}">Edit skills</a>
+        <a href="{% url 'admin:services_service_add' %}">Add a service</a>
+        <a href="{% url 'admin:resume_cvfile_add' %}">Upload a CV</a>
+        <a href="/" target="_blank" rel="noopener">View website</a>
+    </div>
+
+    <h2>Latest messages</h2>
+    {% if dashboard.latest_messages %}
+    <table class="pd-table">
+        <thead>
+            <tr><th>From</th><th>Subject</th><th>Status</th><th>Received</th></tr>
+        </thead>
+        <tbody>
+            {% for m in dashboard.latest_messages %}
+            <tr>
+                <td>{{ m.name }}</td>
+                <td><a href="{% url 'admin:contact_contactmessage_change' m.pk %}">{{ m.subject }}</a></td>
+                <td>{{ m.get_status_display }}</td>
+                <td>{{ m.received_at|date:"j M Y, H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No messages yet.</p>
+    {% endif %}
+</div>
+
+{{ block.super }}
+{% endblock %}

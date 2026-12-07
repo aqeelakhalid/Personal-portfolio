@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services | {{ profile.full_name }}{% endblock %}
+{% block meta_description %}Web development services offered by {{ profile.full_name }}: responsive websites, Django web apps, admin panels and website maintenance.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ============ PAGE BANNER ============ -->
+<section class="page-header">
+    <div class="container">
+        <h1>Services</h1>
+        <p>How I can help you turn an idea into a fast, clean and working website.</p>
+        <nav aria-label="Breadcrumb">
+            <ol class="breadcrumb">
+                <li><a href="{% url 'core:home' %}">Home</a></li>
+                <li aria-current="page">Services</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" aria-labelledby="services-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">What I Offer</span>
+            <h2 id="services-title">Services I provide</h2>
+            <p>Ways I can help you build and improve your website.</p>
+        </div>
+
+        <div class="card-grid">
+            {% for service in services %}
+            {% cycle '0' '150' '300' as delay silent %}
+            <article class="card card--service" data-reveal data-delay="{{ delay }}">
+                <div class="card__icon" aria-hidden="true">
+                    {% include 'partials/service_icon.html' with icon=service.icon %}
+                </div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+
+                {% if service.benefit_list %}
+                <ul class="benefit-list">
+                    {% for benefit in service.benefit_list %}<li>{{ benefit }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+
+                <a href="{% url 'contact:contact' %}?service={{ service.title|urlencode }}" class="card__action">
+                    Request this service
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+                </a>
+            </article>
+            {% empty %}
+            <p>No services added yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+{% if process_steps %}
+<section class="section section--alt" aria-labelledby="process-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">How I Work</span>
+            <h2 id="process-title">My simple process</h2>
+            <p>Clear steps from your idea to a finished website.</p>
+        </div>
+
+        <div class="process">
+            {% for step in process_steps %}
+            {% cycle '0' '150' '300' '450' as step_delay silent %}
+            <div class="process__step" data-reveal data-delay="{{ step_delay }}">
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="section-action" data-reveal>
+            <a href="{% url 'contact:contact' %}" class="btn btn--primary">Start a Project</a>
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ FAQ ============ -->
+{% if faqs %}
+<section class="section" aria-labelledby="faq-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">FAQ</span>
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <p>Quick answers before you get in touch.</p>
+        </div>
+
+        <div class="faq">
+            {% for faq in faqs %}
+            <details class="faq__item" data-reveal>
+                <summary class="faq__question">{{ faq.question }}</summary>
+                <div class="faq__answer">
+                    <p>{{ faq.answer|linebreaksbr }}</p>
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Accordion: opening one question closes the others
+    document.querySelectorAll('.faq__item').forEach(function (item) {
+        item.addEventListener('toggle', function () {
+            if (!item.open) return;
+            document.querySelectorAll('.faq__item[open]').forEach(function (other) {
+                if (other !== item) other.removeAttribute('open');
+            });
+        });
+    });
+</script>
+{% endblock %}

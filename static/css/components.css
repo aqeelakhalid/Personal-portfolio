@@ -1,0 +1,395 @@
+/* ==========================================================
+   components.css — Reusable parts: buttons, badges, headings
+   ========================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    font-weight: 600;
+    font-size: var(--fs-base);
+    line-height: 1.2;
+    transition: transform var(--transition), background-color var(--transition),
+                border-color var(--transition), color var(--transition),
+                box-shadow var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.btn--primary {
+    background-color: var(--primary-dark);
+    color: var(--on-primary);
+    box-shadow: var(--shadow);
+}
+
+.btn--primary:hover {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn--outline {
+    border-color: var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.btn--outline:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+.btn--ghost {
+    color: var(--primary-text);
+}
+
+.btn--ghost:hover {
+    color: var(--accent-dark);
+}
+
+/* ---------- Badge ---------- */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+}
+
+.badge__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--success);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 25%, transparent);
+}
+
+/* ---------- Section heading (used on every page) ---------- */
+.section-heading {
+    max-width: 640px;
+    margin-bottom: var(--space-12);
+}
+
+.section-heading--center {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.section-heading__eyebrow {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--primary-text);
+    font-family: var(--font-heading);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.section-heading p {
+    margin-top: var(--space-4);
+}
+
+/* ---------- Scroll reveal (class is added by main.js) ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- Card ---------- */
+.card {
+    padding: var(--space-8);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition),
+                border-color var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.card__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--space-6);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #ffffff;
+}
+
+.card__icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.card h3 {
+    margin-bottom: var(--space-2);
+}
+
+/* ---------- Chip (small label for technologies and tags) ---------- */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    transition: transform var(--transition), border-color var(--transition),
+                color var(--transition);
+}
+
+.chip:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+/* ---------- Light button (for use on colored backgrounds) ---------- */
+.btn--light {
+    background-color: #ffffff;
+    color: #1d4ed8;
+    box-shadow: var(--shadow);
+}
+
+.btn--light:hover {
+    background-color: #f1f5f9;
+    color: #1d4ed8;
+}
+
+/* ---------- Tag (small label inside cards) ---------- */
+.tag {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--surface-alt);
+    color: var(--primary-text);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* ---------- Project card ---------- */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition),
+                border-color var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+}
+
+.project-card__thumb {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, #1d4ed8, #06b6d4);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.project-card__thumb--purple {
+    background: linear-gradient(135deg, #4338ca, #0ea5e9);
+}
+
+.project-card__thumb--teal {
+    background: linear-gradient(135deg, #0f766e, #2563eb);
+}
+
+.project-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: var(--space-6);
+}
+
+.project-card__body h3 {
+    margin-bottom: var(--space-2);
+}
+
+.project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+.project-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-6);
+    font-weight: 600;
+}
+
+.project-card__link svg {
+    width: 18px;
+    height: 18px;
+    transition: transform var(--transition);
+}
+
+.project-card__link:hover svg {
+    transform: translateX(4px);
+}
+
+
+/* Project card links (Live Demo / View Code) */
+.project-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: auto;
+    padding-top: var(--space-6);
+}
+
+.project-card__actions .project-card__link {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+/* ---------- Rich project cards (Projects page and Home page) ---------- */
+.btn--sm {
+    padding: 0.55rem 1.2rem;
+    font-size: var(--fs-sm);
+}
+
+.project-card--rich {
+    height: 100%;
+}
+
+.project-card__media {
+    display: block;
+    overflow: hidden;
+}
+
+.project-card--rich .project-card__thumb {
+    aspect-ratio: 16 / 9;
+    transition: transform 0.5s ease;
+}
+
+.project-card--rich:hover .project-card__thumb {
+    transform: scale(1.05);
+}
+
+.project-card__category {
+    margin-bottom: var(--space-2);
+    color: var(--primary-text);
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.project-card__title {
+    margin-bottom: var(--space-2);
+}
+
+.project-card__title a {
+    color: var(--text);
+}
+
+.project-card__title a:hover {
+    color: var(--primary-text);
+}
+
+.project-card__summary {
+    color: var(--text-muted);
+}
+
+.tag--more {
+    color: var(--text-muted);
+    border-style: dashed;
+}
+
+.project-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-6);
+}
+
+.project-card__actions .icon-btn {
+    width: 40px;
+    height: 40px;
+}
+
+.project-card__github.is-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.project-card__github.is-disabled:hover {
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.project-card__live {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+.project-card__live svg {
+    width: 16px;
+    height: 16px;
+}
+
+.project-card__live:hover {
+    color: var(--accent-dark);
+}

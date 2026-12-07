@@ -1,0 +1,86 @@
+<div class="page-anchor" id="skills">
+<!-- ============ SKILL GROUPS ============ -->
+<section class="section" aria-labelledby="skills-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Technical Skills</span>
+            <h2 id="skills-title">What I work with</h2>
+            <p>My main technologies and how comfortable I am with each one.</p>
+        </div>
+
+        {% if skill_categories|length > 1 %}
+        <div class="filter-bar" role="group" aria-label="Filter skills by category">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            {% for category in skill_categories %}
+            <button type="button" class="filter-btn" data-filter="{{ category.pk }}" aria-pressed="false">{{ category.name }}</button>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="card-grid skills-grid">
+            {% for category in skill_categories %}
+            {% cycle '0' '150' '300' as delay silent %}
+            <article class="card" data-category="{{ category.pk }}" data-reveal data-delay="{{ delay }}">
+                <div class="skill-group__head">
+                    <div class="card__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            {% if category.icon == 'frontend' %}
+                            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                            <path d="M8 21h8M12 17v4"></path>
+                            {% elif category.icon == 'backend' %}
+                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            {% elif category.icon == 'tools' %}
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                            {% else %}
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                            {% endif %}
+                        </svg>
+                    </div>
+                    <h3>{{ category.name }}</h3>
+                </div>
+                {% for skill in category.active_skills %}
+                <div class="skill" style="--level: {{ skill.level }}%">
+                    <div class="skill__row">
+                        <span class="skill__name">
+                          <span class="skill__icon" aria-hidden="true">{% include 'partials/skill_icon.html' with icon=skill.icon %}</span>
+                          {{ skill.name }}
+                        </span>
+                        <span>{{ skill.level }}%</span>
+                    </div>
+                    <div class="skill__bar" role="progressbar" aria-label="{{ skill.name }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ skill.level }}"><div class="skill__fill"></div></div>
+                </div>
+                {% endfor %}
+            </article>
+            {% empty %}
+            <p>No skills added yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<!-- ============ CURRENTLY LEARNING ============ -->
+{% if learning_items %}
+<section class="section section--alt" aria-labelledby="learning-title">
+    <div class="container">
+
+        <div class="section-heading section-heading--center" data-reveal>
+            <span class="section-heading__eyebrow">Growing</span>
+            <h2 id="learning-title">Currently learning</h2>
+            <p>Skills I am practicing right now.</p>
+        </div>
+
+        <div class="chip-list" data-reveal>
+            {% for item in learning_items %}
+            <span class="chip">{{ item.name }}</span>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endif %}
+</div>
