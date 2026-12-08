@@ -6,6 +6,13 @@ from .base import *  # noqa: F401,F403
 
 DEBUG = False
 
+# ---------- Static files on Render (WhiteNoise) ----------
+MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')  # noqa: F405
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+}
+
 # ---------- HTTPS and cookie security ----------
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=False, cast=bool)
@@ -16,8 +23,6 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv())
 
 # ---------- Email ----------
-# If EMAIL_HOST is set in the .env file, contact messages are really sent.
-# If it is empty, they are only printed in the server log.
 EMAIL_HOST = config('EMAIL_HOST', default='')
 if EMAIL_HOST:
     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
