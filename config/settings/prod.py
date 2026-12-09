@@ -7,7 +7,9 @@ from .base import *  # noqa: F401,F403
 DEBUG = False
 
 # ---------- Cloudinary (images ke liye) ----------
-INSTALLED_APPS = [app for app in ['cloudinary_storage', 'cloudinary'] if app not in INSTALLED_APPS] + INSTALLED_APPS  # noqa: F405
+# 'cloudinary_storage' ko INSTALLED_APPS mein nahi rakhna, wo collectstatic ko toorta hai.
+if 'cloudinary' not in INSTALLED_APPS:  # noqa: F405
+    INSTALLED_APPS += ['cloudinary']  # noqa: F405
 
 import cloudinary  # noqa: E402
 
