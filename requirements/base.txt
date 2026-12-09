@@ -6,3 +6,6 @@ sqlparse==0.6.1
 tzdata==2026.6
 gunicorn==23.0.0
 whitenoise==6.9.0
+django-cloudinary-storage
+dj-database-url
+psycopg2-binary
