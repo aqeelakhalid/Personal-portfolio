@@ -7,7 +7,7 @@ from .base import *  # noqa: F401,F403
 DEBUG = False
 
 # ---------- Cloudinary (images ke liye) ----------
-INSTALLED_APPS = ['cloudinary_storage', 'cloudinary'] + INSTALLED_APPS  # noqa: F405
+INSTALLED_APPS = [app for app in ['cloudinary_storage', 'cloudinary'] if app not in INSTALLED_APPS] + INSTALLED_APPS  # noqa: F405
 
 import cloudinary  # noqa: E402
 
