@@ -13,11 +13,7 @@ if 'cloudinary' not in INSTALLED_APPS:  # noqa: F405
 
 import cloudinary  # noqa: E402
 
-cloudinary.config(
-    cloud_name=config('CLOUDINARY_CLOUD_NAME', default=''),
-    api_key=config('CLOUDINARY_API_KEY', default=''),
-    api_secret=config('CLOUDINARY_API_SECRET', default=''),
-)
+
 
 # ---------- Static files on Render (WhiteNoise) ----------
 MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')  # noqa: F405
